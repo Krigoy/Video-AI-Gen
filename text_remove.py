@@ -133,7 +133,7 @@ meta_path = os.path.join(meta_dir, "text_boxes.json")
 with open(meta_path, "w", encoding="utf-8") as f:
     json.dump(all_metadata, f, indent=2)
 
-print("Done ✅")
+print("Done")
 print(f"Cleaned frames: {output_dir}/")
 print(f"Metadata: {meta_path}")
 print(f"Verification samples: {verify_dir}/")
