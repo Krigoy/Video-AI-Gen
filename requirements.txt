@@ -1,0 +1,23 @@
+# AI Video Editor — Verified CPU-Friendly Dependencies
+# Install with: pip install -r requirements.txt
+
+# --- Core Matrix/Image Math ---
+numpy>=1.24.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# --- Deep Learning (CPU Only Enforced) ---
+# Note: Specifies CPU wheels to avoid giant CUDA binaries on laptops
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0
+torchvision>=0.15.0
+
+# --- OCR & Detection ---
+easyocr>=1.7.0
+ultralytics>=8.0.0
+
+# --- Utilities ---
+PyYAML>=6.0
+packaging>=23.0
+python-dateutil>=2.8.2
+llama-cpp-python>=0.2.11

@@ -1,0 +1,81 @@
+# ============================================================
+# AI Video Editor — Central Configuration
+# ============================================================
+
+# ── I/O ─────────────────────────────────────────────────────
+io:
+  frames_dir: "frames"               # extracted raw frames
+  processed_dir: "processed_frames"  # cleaned output frames
+  metadata_dir: "metadata"           # JSON metadata output
+  verify_dir: "verification"         # side-by-side debug images
+  default_output: "output_cleaned.mp4"
+
+# ── Frame Extraction ─────────────────────────────────────────
+extraction:
+  scale: 1.0          # downscale factor for processing (e.g. 0.5 = half-res)
+  frame_fmt: "jpg"    # saved frame format: jpg or png
+  jpeg_quality: 92    # JPEG quality 0-100
+
+# ── Text Detection (EasyOCR) ─────────────────────────────────
+text_detection:
+  enabled: true
+  gpu: false          # CPU-safe default; set true if CUDA is available
+  languages: ["en"]
+  min_conf: 0.55      # discard detections below this confidence
+  min_width: 15       # discard boxes narrower than this (pixels)
+  min_height: 10      # discard boxes shorter than this (pixels)
+  padding: 4          # expand detected box by N pixels on each side
+  keyframe_every: 10  # run OCR only every N frames (saves CPU)
+
+# ── Object Detection (YOLOv8) ────────────────────────────────
+object_detection:
+  enabled: true
+  model: "yolov8n.pt"     # nano model — fast on CPU
+  device: "cpu"
+  conf: 0.45              # detection confidence threshold
+  iou: 0.50               # NMS IoU threshold
+  padding: 6
+  # List of COCO class names to target for removal.
+  # Empty list [] means detect ALL classes.
+  target_classes:
+    - "bottle"
+    - "cup"
+    - "bowl"
+    - "wine glass"
+    - "book"
+  keyframe_every: 15      # run YOLO only every N frames
+
+# ── Optical Flow Tracking ────────────────────────────────────
+tracking:
+  win_size: [21, 21]      # Lucas-Kanade window size
+  max_level: 3            # pyramid levels
+  max_jump_pixels: 80     # if any point jumps more → tracking invalid
+  fallback_to_last: true  # on failure reuse boxes from last keyframe
+
+# ── Mask Generation ─────────────────────────────────────────
+mask:
+  dilation_iterations: 2  # morphological dilation of mask
+  blur_kernel: 0          # odd number or 0 to skip blur (e.g. 3)
+
+# ── Inpainting ───────────────────────────────────────────────
+inpainting:
+  method: "telea"   # "telea" or "ns"
+  radius: 4         # inpainting brush radius
+
+# ── Replacement Engine ───────────────────────────────────────
+replacement:
+  enabled: true           # set true to overlay replacement content
+  mode: "text"            # "text" | "image" | "none"
+  text: "Cafe Coffee Day" # text to overlay (used when mode=text)
+  text_font_scale: 0.7
+  text_thickness: 2
+  text_color: [255, 255, 255]   # BGR
+  text_bg_color: [60, 60, 60]    # Dark grey instead of pure black
+  text_bg_alpha: 0.7             # Semi-transparent
+  image_path: ""          # path to overlay image (used when mode=image)
+  image_alpha: 1.0        # blend alpha for image overlay
+
+# ── Video Reconstruction ─────────────────────────────────────
+reconstruction:
+  codec: "mp4v"           # fourcc codec
+  # fps: null             # leave null to inherit from source video
